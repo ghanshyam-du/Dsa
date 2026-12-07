@@ -10,18 +10,17 @@ var lengthOfLongestSubstring = function(s) {
 
     for(let right = 0; right < s.length; right++){
         let currentEle = s[right];
-        
+
         while(set.has(currentEle)){
-            set.delete(s[left])
+            set.delete(s[left]);
             left++;
         }
 
         set.add(currentEle);
 
-        let currentWindowLength = right - left + 1;
+        let windowSize = right - left + 1;
 
-        maxLength = Math.max(maxLength, currentWindowLength);
+        maxLength = Math.max(maxLength, windowSize);
     }
-
     return maxLength;
 };
