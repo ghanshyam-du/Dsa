@@ -22,8 +22,8 @@ var longestOnes = function(nums, k) {
         left++;
       }
       
-      let windowLen = right - left + 1;
-      maxL = Math.max(maxL, windowLen);
+      
+      maxL = Math.max(maxL, right - left + 1);
 
    }
    return maxL;
