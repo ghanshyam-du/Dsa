@@ -3,24 +3,24 @@
  * @return {number}
  */
 var lengthOfLongestSubstring = function(s) {
-    let set = new Set();
+   let set = new Set();
+   let maxL = 0;
+   let left = 0;
 
-    let left = 0;
-    let maxLength = 0;
+   //let's create the first window
 
-    for(let right = 0; right < s.length; right++){
-        let currentEle = s[right];
+   for(let right = 0; right < s.length; right++){
+    let current = s[right];
 
-        while(set.has(currentEle)){
-            set.delete(s[left]);
-            left++;
-        }
-
-        set.add(currentEle);
-
-        let windowSize = right - left + 1;
-
-        maxLength = Math.max(maxLength, windowSize);
+    while(set.has(current)){
+        set.delete(s[left]);
+        left++;
     }
-    return maxLength;
+
+    set.add(current);
+    let count = right - left + 1;
+    maxL = Math.max(maxL, count);
+   }
+
+   return maxL;
 };
