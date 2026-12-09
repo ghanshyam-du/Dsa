@@ -4,13 +4,13 @@
  * @return {number}
  */
 var minSubArrayLen = function(target, nums) {
-    let minL = Infinity;
-    let left = 0;
-    sum = 0;
-    for(let right = 0; right < nums.length; right++){
+     let minL = Infinity;
+     let left = 0;
+     let sum = 0;
+
+     for(let right = 0; right < nums.length; right++){
         let crntEle = nums[right];
         sum += crntEle;
-       
 
         while(sum >= target){
             let mini = right - left + 1;
@@ -18,8 +18,6 @@ var minSubArrayLen = function(target, nums) {
             left++;
             minL = Math.min(minL, mini);
         }
-        
-    }
-
-    return minL === Infinity ? 0 : minL;
+     }
+     return minL === Infinity ? 0 : minL;
 };
