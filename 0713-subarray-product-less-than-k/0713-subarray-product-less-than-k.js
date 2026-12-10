@@ -13,16 +13,11 @@ var numSubarrayProductLessThanK = function(nums, k) {
     for(let right = 0; right < nums.length; right++){
         let crntEle = nums[right];
         prod *= nums[right];
-
-
         while(prod >= k){
             prod /= nums[left];
             left++;
         }
-
         cnt += right - left + 1;
-
-
     }
     return cnt;
 };
