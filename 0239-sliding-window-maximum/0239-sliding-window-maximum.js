@@ -14,8 +14,7 @@ var maxSlidingWindow = function(nums, k) {
             head++;
         }
 
-
-        while(head < dequeu.length && nums[dequeu[dequeu.length - 1]] <= nums[right]){
+        while(head < dequeu.length && nums[dequeu[dequeu.length - 1]] < nums[right]){
             dequeu.pop();
         }
 
