@@ -4,25 +4,19 @@
  * @return {number[]}
  */
 var twoSum = function (nums, target) {
-    let start = 0;
-    let end = nums.length-1;
+    let left = 0;
+    let right = nums.length - 1;
 
-    while (start < end) {
-        let sum = nums[start] + nums[end];
+    while (left < right) {
+        let sum = nums[left] + nums[right];
 
-        if (sum == target) {
-            return [start +1, end + 1];
+        if (sum === target) {
+            return [left + 1, right + 1];
         }
-    
-
-        else if (sum > target) {
-            end--;
+        else if (sum < target) {
+            left++;
+        } else {
+            right--;
         }
-        else{
-            start++;
-        }
-
-
-
     }
 };
