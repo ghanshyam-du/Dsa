@@ -2,28 +2,27 @@
  * @param {number[]} height
  * @return {number}
  */
-var maxArea = function(height) {
-    
-    let totalCap = 0;
-    let i = 0;
-    let j = height.length-1;
+var maxArea = function (height) {
+    let left = 0;
+    let right = height.length - 1;
 
-    while(i < j){
-        let maxCap = 0;
-       if(height[i] > height[j]){
-         maxCap = height[j] * Math.abs(i - j);
-        //  console.log("i",maxCap);
-        j--;
-       }
-       else{
-        maxCap = height[i]  * Math.abs(i - j);
-        // console.log("j",maxCap);
-        i++;
-       }
+    let ans = 0;
 
-       totalCap = Math.max(totalCap, maxCap);
-    //    console.log(totalCap)
+    while (left < right) {
+        let maxi = 0;
+
+        if (height[left] > height[right]) {
+            maxi = height[right] * Math.abs(left - right);
+            right--;
+        }
+        else {
+            maxi = height[left] * Math.abs(left - right);
+            left++;
+        }
+        ans = Math.max(ans, maxi);
 
     }
-    return totalCap;
+
+    return ans;
+
 };
